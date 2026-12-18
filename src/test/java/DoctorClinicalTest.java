@@ -82,17 +82,17 @@ public class DoctorClinicalTest {
         );
     }
 
-    // TC-20: 医生修改登录密码/账号成功（Valid Credentials Update）
+    // TC-20: Verify user can successfully update login credentials and sign in with the new username and password
     @Test
     public void testTC20_UpdateDoctorCredentialsValid() throws InterruptedException {
         Thread.sleep(1000);
 
-        // 1. 点击红底侧边栏里的 edit... 链接 (已从你的截图验证: <a href="editView.html">)
+
         driver.findElement(By.cssSelector("a[href='editView.html']")).click();
         Thread.sleep(1000);
 
-        // 2. 填写合法的 Username 和至少 8 位的新密码
-        // (若运行时提示找不到，右键对应输入框 Inspect 看真实 name 属性并替换)
+
+
         WebElement usernameField = driver.findElement(By.name("username"));
         WebElement newPass = driver.findElement(By.name("password"));
         WebElement confirmPass = driver.findElement(By.name("passwordAgain"));
@@ -100,15 +100,15 @@ public class DoctorClinicalTest {
         usernameField.clear();
         usernameField.sendKeys("EMP110");
         newPass.clear();
-        newPass.sendKeys("zheng031"); // 8 位合法密码（保持不变以防影响其他测试脚本）
+        newPass.sendKeys("zheng031");
         confirmPass.clear();
         confirmPass.sendKeys("zheng031");
 
-        // 3. 点击提交按钮
+
         driver.findElement(By.xpath("//button[@type='submit']")).click();
         Thread.sleep(1500);
 
-        // 4. 验证更新成功（检查页面是否包含成功提示或当前账号）
+        /
         String bodyText = driver.findElement(By.tagName("body")).getText();
         System.out.println("TC-20 Body Text: " + bodyText);
 
