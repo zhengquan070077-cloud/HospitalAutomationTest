@@ -1,3 +1,4 @@
+
 import org.junit.jupiter.api.*;
 import org.openqa.selenium.*;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -14,8 +15,8 @@ import java.nio.file.*;
  */
 public class AdminEmployeeTest {
 
-    // Same address as the other group scripts; change to /HospitalManagement/ if your server uses that
-    private static final String BASE_URL = "http://localhost:8080/HospitalManagement_war/";
+    // Eclipse runs the app at /HospitalManagement/ (check the address bar in Chrome)
+    private static final String BASE_URL = "http://localhost:8080/HospitalManagement/";
     private WebDriver driver;
 
     // Runs BEFORE every test: open Chrome and log in as Admin (EMP104)
@@ -23,15 +24,13 @@ public class AdminEmployeeTest {
     public void setUp() throws InterruptedException {
         driver = new ChromeDriver();
         driver.manage().window().maximize();
-        driver.get(BASE_URL);
-
-        driver.findElement(By.cssSelector("form[action='login.html'] button[type='submit']")).click();
+        driver.get(BASE_URL + "login.html");
         Thread.sleep(1000);
 
-        new Select(driver.findElement(By.name("role"))).selectByVisibleText("Administrator");
-        driver.findElement(By.name("username")).sendKeys("EMP104");
-        WebElement password = driver.findElement(By.name("password"));
-        password.sendKeys("EMP104");
+        new Select(driver.findElement(By.xpath("(//select)[1]"))).selectByVisibleText("Administrator");
+        WebElement password = driver.findElement(By.xpath("//input[@type='password']"));
+        password.findElement(By.xpath("preceding::input[1]")).sendKeys("EMP104");   // Username
+        password.sendKeys("EMP104");                                                 // Password
         submitFormOf(password);
         Thread.sleep(1500);
     }
@@ -130,12 +129,16 @@ public class AdminEmployeeTest {
     // Saves a picture of the screen into the screenshots folder
     private void screenshot(String fileName) throws Exception {
         Path src = ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE).toPath();
-        Files.createDirectories(Paths.get("screenshots"));
-        Files.copy(src, Paths.get("screenshots", fileName), StandardCopyOption.REPLACE_EXISTING);
+        Files.createDirectories(Path.of("screenshots"));
+        Files.copy(src, Path.of("screenshots", fileName), StandardCopyOption.REPLACE_EXISTING);
     }
 
     // Runs AFTER every test: close Chrome
     @AfterEach
+    public void tearDown() {
+        if (driver != null) driver.quit();
+    }
+}
     public void tearDown() {
         if (driver != null) driver.quit();
     }
