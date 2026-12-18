@@ -1,4 +1,3 @@
-
 import org.junit.jupiter.api.*;
 import org.openqa.selenium.*;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -135,10 +134,6 @@ public class AdminEmployeeTest {
 
     // Runs AFTER every test: close Chrome
     @AfterEach
-    public void tearDown() {
-        if (driver != null) driver.quit();
-    }
-}
     public void tearDown() {
         if (driver != null) driver.quit();
     }
