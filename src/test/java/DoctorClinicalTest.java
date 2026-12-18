@@ -108,7 +108,7 @@ public class DoctorClinicalTest {
         driver.findElement(By.xpath("//button[@type='submit']")).click();
         Thread.sleep(1500);
 
-        /
+        
         String bodyText = driver.findElement(By.tagName("body")).getText();
         System.out.println("TC-20 Body Text: " + bodyText);
 
