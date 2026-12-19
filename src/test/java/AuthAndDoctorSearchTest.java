@@ -96,11 +96,11 @@ public class AuthAndDoctorSearchTest {
     private static final String RECEPTIONIST = System.getProperty(
             "hms.receptionist.username", "EMP105");
     private static final String RECEPTIONIST_PASSWORD = System.getProperty(
-            "hms.receptionist.password", "neha1234");
+            "hms.receptionist.password", "EMP105");
     private static final String DOCTOR = System.getProperty(
             "hms.doctor.username", "EMP101");
     private static final String DOCTOR_PASSWORD = System.getProperty(
-            "hms.doctor.password", "neel1234");
+            "hms.doctor.password", "EMP101");
     private static final String PATIENT_ID = "P101";
     private static final String LOGIN_ERROR =
             "No such account exists. Please insert valid credentials";

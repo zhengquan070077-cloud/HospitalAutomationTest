@@ -1,12 +1,21 @@
 import org.junit.jupiter.api.*;
 import org.openqa.selenium.*;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import java.time.Duration;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 public class DoctorClinicalTest {
 
-    private static final String BASE_URL = "http://localhost:8080/HospitalManagement_war/";
+    private static final String BASE_URL = "http://localhost:8080/HospitalManagement/";
     private WebDriver driver;
+
+    // Hide Selenium's harmless "Unable to find CDP" warnings
+    private static final Logger SELENIUM_LOG = Logger.getLogger("org.openqa.selenium");
+    static { SELENIUM_LOG.setLevel(Level.SEVERE); }
 
     @BeforeEach
     public void setUp() throws InterruptedException{
@@ -19,8 +28,8 @@ public class DoctorClinicalTest {
         Thread.sleep(1000);
 
         new Select(driver.findElement(By.name("role"))).selectByVisibleText("Doctor");
-        driver.findElement(By.name("username")).sendKeys("EMP110");
-        driver.findElement(By.name("password")).sendKeys("zheng031");
+        driver.findElement(By.name("username")).sendKeys("EMP101");
+        driver.findElement(By.name("password")).sendKeys("EMP101");
         driver.findElement(By.xpath("//button[@type='submit']")).click();
     }
 
@@ -34,7 +43,7 @@ public class DoctorClinicalTest {
 
         WebElement usernameField = driver.findElement(By.name("username"));
         usernameField.clear();
-        usernameField.sendKeys("EMP110");
+        usernameField.sendKeys("EMP101");
 
         WebElement newPass = driver.findElement(By.name("password"));
         WebElement confirmPass = driver.findElement(By.name("passwordAgain"));
@@ -98,26 +107,47 @@ public class DoctorClinicalTest {
         WebElement confirmPass = driver.findElement(By.name("passwordAgain"));
 
         usernameField.clear();
-        usernameField.sendKeys("EMP110");
+        usernameField.sendKeys("EMP101");
         newPass.clear();
-        newPass.sendKeys("zheng031");
+        newPass.sendKeys("neel1234");
         confirmPass.clear();
-        confirmPass.sendKeys("zheng031");
+        confirmPass.sendKeys("neel1234");
 
 
-        driver.findElement(By.xpath("//button[@type='submit']")).click();
-        Thread.sleep(1500);
+        try {
+            driver.findElement(By.xpath("//button[@type='submit']")).click();
+            Thread.sleep(1500);
 
         
-        String bodyText = driver.findElement(By.tagName("body")).getText();
-        System.out.println("TC-20 Body Text: " + bodyText);
+            String bodyText = driver.findElement(By.tagName("body")).getText();
+            System.out.println("TC-20 Body Text: " + bodyText);
 
-        Assertions.assertTrue(
-                bodyText.contains("Welcome EMP110")
-                        || bodyText.contains("Let's Get Started")
-                        || bodyText.contains("Operation Successfully Completed"),
-                "Doctor credentials should be updated successfully"
-        );
+            Assertions.assertTrue(
+                    bodyText.contains("Welcome EMP101")
+                            || bodyText.contains("Let's Get Started")
+                            || bodyText.contains("Operation Successfully Completed"),
+                    "Doctor credentials should be updated successfully"
+            );
+        } finally {
+            restoreOriginalPassword();
+        }
+    }
+
+    // Puts the password back to EMP101 so setUp() can log in again on the next test.
+    // Filled in and submitted by script: the form only accepts 8 characters, and typed keys
+    // can get lost here, which would save a blank username and password.
+    private void restoreOriginalPassword() {
+        driver.get(BASE_URL + "editView.html");
+        ((JavascriptExecutor) driver).executeScript(
+                "var f = document.forms['editLogin'];"
+                        + "f.elements['username'].value = 'EMP101';"
+                        + "f.elements['password'].value = 'EMP101';"
+                        + "f.elements['passwordAgain'].value = 'EMP101';"
+                        + "f.submit();");
+
+        // The edit form disappears only when the save succeeded; otherwise this fails the test
+        new WebDriverWait(driver, Duration.ofSeconds(10)).until(
+                ExpectedConditions.invisibilityOfElementLocated(By.name("passwordAgain")));
     }
 
     @AfterEach
