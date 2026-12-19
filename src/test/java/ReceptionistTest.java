@@ -174,11 +174,11 @@ public class ReceptionistTest {
         return driver.findElement(By.cssSelector(".main")).getText();
     }
 
-    // Saves a picture of the screen into the screenshots folder
+    // Saves a picture of the screen into the screenshot folder
     private void screenshot(String fileName) throws Exception {
         Path src = ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE).toPath();
-        Files.createDirectories(Paths.get("screenshots"));
-        Files.copy(src, Paths.get("screenshots", fileName), StandardCopyOption.REPLACE_EXISTING);
+        Files.createDirectories(Paths.get("screenshot"));
+        Files.copy(src, Paths.get("screenshot", fileName), StandardCopyOption.REPLACE_EXISTING);
     }
 
     // Runs AFTER every test: close Chrome
