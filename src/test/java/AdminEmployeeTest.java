@@ -2,7 +2,6 @@ import org.junit.jupiter.api.*;
 import org.openqa.selenium.*;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.Select;
-import java.nio.file.*;
 
 /**
  * Module T4: Admin Employee Management & Search (Desmond Yak Teik Jun, 304294)
@@ -60,7 +59,6 @@ public class AdminEmployeeTest {
 
         String bodyText = driver.findElement(By.tagName("body")).getText();
         System.out.println("TC-43 Body Text: " + bodyText);
-        screenshot("AUTO-LOG-10-page.png");
 
         Assertions.assertTrue(bodyText.contains("Successfully"),
                 "Employee should be added and a confirmation message displayed");
@@ -77,7 +75,6 @@ public class AdminEmployeeTest {
 
         String bodyText = driver.findElement(By.tagName("body")).getText();
         System.out.println("TC-46 Body Text: " + bodyText);
-        screenshot("AUTO-LOG-11-page.png");
 
         Assertions.assertTrue(bodyText.contains("EMP101"),
                 "Full profile details of EMP101 should be displayed");
@@ -95,7 +92,6 @@ public class AdminEmployeeTest {
 
         String validationMsg = mobile.getDomProperty("validationMessage");
         System.out.println("TC-53 Validation Message: " + validationMsg);
-        screenshot("AUTO-LOG-12-page.png");
 
         Assertions.assertTrue(validationMsg.startsWith("Please lengthen this text to 10 characters or more"),
                 "7-digit mobile number should be blocked with the length message");
@@ -123,13 +119,6 @@ public class AdminEmployeeTest {
     // (the Search Employee page has a separate form and button for each search type)
     private void submitFormOf(WebElement field) {
         field.findElement(By.xpath("./ancestor::form//*[@type='submit']")).click();
-    }
-
-    // Saves a picture of the screen into the screenshot folder
-    private void screenshot(String fileName) throws Exception {
-        Path src = ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE).toPath();
-        Files.createDirectories(Path.of("screenshot"));
-        Files.copy(src, Path.of("screenshot", fileName), StandardCopyOption.REPLACE_EXISTING);
     }
 
     // Runs AFTER every test: close Chrome

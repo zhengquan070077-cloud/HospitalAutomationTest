@@ -4,7 +4,6 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
-import java.nio.file.*;
 import java.time.Duration;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -62,7 +61,6 @@ public class ReceptionistTest {
         wait.until(ExpectedConditions.invisibilityOfElementLocated(By.name("adharNo")));
 
         String result = bodyText();
-        screenshot("AUTO-LOG-07.png");
         Assertions.assertTrue(result.contains("Operation Successfully Completed"),
                 "Patient should be added and a confirmation message displayed");
 
@@ -88,7 +86,6 @@ public class ReceptionistTest {
         String mobileMsg = driver.findElement(By.name("mobileNo")).getDomProperty("validationMessage");
         System.out.println("TC-31 First Name Validation Message: " + firstNameMsg);
         System.out.println("TC-31 Mobile No Validation Message: " + mobileMsg);
-        screenshot("AUTO-LOG-08.png");
 
         Assertions.assertEquals("Please fill out this field.", firstNameMsg,
                 "Blank First Name should be blocked");
@@ -105,7 +102,6 @@ public class ReceptionistTest {
 
         String details = mainText();
         System.out.println("TC-40 Search Result: " + details);
-        screenshot("AUTO-LOG-09.png");
 
         Assertions.assertFalse(details.contains(SEARCH_ERROR),
                 "Patient " + SEARCH_PATIENT_ID + " was not found. Check that it exists in the database");
@@ -172,13 +168,6 @@ public class ReceptionistTest {
     // Text of the page content only, without the side menu
     private String mainText() {
         return driver.findElement(By.cssSelector(".main")).getText();
-    }
-
-    // Saves a picture of the screen into the screenshot folder
-    private void screenshot(String fileName) throws Exception {
-        Path src = ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE).toPath();
-        Files.createDirectories(Paths.get("screenshot"));
-        Files.copy(src, Paths.get("screenshot", fileName), StandardCopyOption.REPLACE_EXISTING);
     }
 
     // Runs AFTER every test: close Chrome
