@@ -34,40 +34,7 @@ import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 /**
- * Hospital Management System: Selenium 4 and JUnit Jupiter automation.
- *
- * Requirements: Java 17+, Google Chrome, and these test dependencies:
- *   org.seleniumhq.selenium:selenium-java:4.55.0
- *   org.junit.jupiter:junit-jupiter:5.10.2
- * Put this single file in the test project's src/test/java directory and run
- * it as a JUnit test in the IDE (or with a JUnit Jupiter-enabled test runner).
- * Selenium Manager resolves ChromeDriver unless webdriver.chrome.driver is set.
- *
- * Defaults are the repository's documented demo credentials:
- *   Receptionist: EMP105 / neha1234
- *   Doctor:       EMP101 / neel1234
- * These deliberately use the working demo password for the valid-login test;
- * the earlier manual-case password 920385967123 is rejected by this demo.
- * The defaults assume the original demo account has been restored. If a manual
- * credential test renamed it to EMP105_new, set hms.receptionist.username and
- * hms.receptionist.password to its CURRENT credentials before running TC-01/02.
- *
- * Optional Java system properties:
- *   -Dhms.baseUrl=http://localhost:8081/HospitalManagement/
- *   -Dhms.receptionist.username=EMP105
- *   -Dhms.receptionist.password=neha1234
- *   -Dhms.doctor.username=EMP101
- *   -Dhms.doctor.password=neel1234
- *   -Dhms.headless=true
- *   -Dhms.debug=true
- *   -Dhms.chromeBinary=C:/Program Files/Google/Chrome/Application/chrome.exe
- *
- * TC-14 uses existing original demo patient P101. The user corrected the earlier
- * P106 input as a test-data typo. This script never inserts patient fixtures.
- * Every test gets a fresh browser and can run independently. No credentials,
- * patient records, application code, screenshots or reports are modified.
- * Step logs and actual JUnit PASS/FAIL results print to the console by default.
- * Run the whole class and screenshot the final AUTOMATION SUMMARY block.
+Tested by Muhammad Akbar Hazmie 304495
  */
 @TestMethodOrder(MethodOrderer.MethodName.class)
 public class AuthAndDoctorSearchTest {
@@ -124,7 +91,7 @@ public class AuthAndDoctorSearchTest {
     }
 
     private static final String BASE_URL = System.getProperty(
-            "hms.baseUrl", "http://localhost:8081/HospitalManagement/")
+            "hms.baseUrl", "http://localhost:8080/HospitalManagement/")
             .replaceAll("/+$", "") + "/";
     private static final String RECEPTIONIST = System.getProperty(
             "hms.receptionist.username", "EMP105");
